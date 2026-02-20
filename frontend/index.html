@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Agri-Ai</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1 class="logo">🌾 Agri-Ai</h1>
+        <div class="icons">
+            <span>🔔</span>
+            <span>🌐</span>
+        </div>
+    </div>
+
+    <p class="welcome">👋 Hello Farmer, Jithendra</p>
+    <p class="location">📍 Location: Auto-detected</p>
+
+    <!-- Weather -->
+    <div class="card weather">
+        <p id="weatherAlert" style="color: #ffcc00; font-weight: bold;"></p>
+
+        <h2>🌦 Weather</h2>
+        <h1 id="temp">--°C</h1>
+        <div class="weather-info">
+            <span id="humidity">Humidity: --%</span>
+            <span id="wind">Wind: -- km/h</span>
+            <span id="rain">Rain: --%</span>
+        </div>
+    </div>
+
+    <!-- AI Assistant -->
+    <div class="card assistant">
+        <h2>🎙 AI Smart Assistant</h2>
+        <button id="micBtn">🎤</button>
+<button id="stopBtn">⏹ Stop</button>
+<input type="file" id="plantImage" accept="image/*" />
+<button onclick="analyzePlant()">Analyze Plant</button>
+<p id="imageResult"></p>
+
+<p id="voiceText">Tap mic and speak...</p>
+<div class="ai-search">
+    <input 
+        type="text" 
+        id="aiInput" 
+        placeholder="Ask AI about farming..." 
+    />
+
+    <button onclick="searchAI()">Search</button>
+
+    <p id="aiResult"></p>
+</div>
+
+
+    <!-- Market -->
+    <div class="card">
+        <h2>📊 Market Trends</h2>
+        <div class="market">
+            <div class="market-item">Rice - ₹2400 ↑</div>
+            <div class="market-item">Cotton - ₹7200 ↓</div>
+            <div class="market-item">Maize - ₹1800 ↑</div>
+        </div>
+    </div>
+
+    <!-- News -->
+ <div class="card">
+    <h3>Agri News</h3>
+    <div id="newsContainer">
+        Loading latest agriculture news...
+    </div>
+</div>
+</div>
+<button onclick="logout()">Logout</button>
+
+<script src="js/script.js" defer></script>
+</body>
+</html>

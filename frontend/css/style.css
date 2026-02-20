@@ -1,0 +1,138 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    background-color: #0F172A;
+    color: white;
+}
+
+.container {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #22C55E;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.icons span {
+    margin-left: 15px;
+    cursor: pointer;
+}
+
+.welcome {
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+.location {
+    color: #94A3B8;
+    margin-bottom: 20px;
+}
+
+.card {
+    background-color: #1E293B;
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 0 25px rgba(34,197,94,0.3);
+}
+
+.weather h1 {
+    font-size: 40px;
+    margin: 10px 0;
+    color: #FACC15;
+}
+
+.weather-info {
+    display: flex;
+    justify-content: space-between;
+    color: #CBD5E1;
+}
+
+.assistant {
+    text-align: center;
+}
+
+#micBtn {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    font-size: 30px;
+    background-color: #22C55E;
+    color: white;
+    cursor: pointer;
+    margin: 15px 0;
+    box-shadow: 0 0 20px #22C55E;
+    transition: 0.3s;
+}
+
+#micBtn:hover {
+    transform: scale(1.1);
+}
+
+#voiceText {
+    color: #94A3B8;
+}
+
+.market {
+    display: flex;
+    justify-content: space-between;
+}
+
+.market-item {
+    background-color: #0F172A;
+    padding: 10px;
+    border-radius: 10px;
+    width: 30%;
+    text-align: center;
+}
+#stopBtn {
+    margin-left: 10px;
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    background-color: #EF4444;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+#stopBtn:hover {
+    background-color: #DC2626;
+}
+
+.listening {
+    box-shadow: 0 0 30px #22C55E;
+    transform: scale(1.1);
+}
+#weatherAlert {
+    margin-top: 12px;
+    padding: 10px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.1);
+    color: #ffd700;
+    box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+}
