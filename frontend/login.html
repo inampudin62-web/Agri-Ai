@@ -1,38 +1,196 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Agri-Ai Login</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Inter', sans-serif;
+}
+
+body{
+  background: linear-gradient(135deg,#e6b15d 25%, #1f6b38 25%);
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+.container{
+  width:900px;
+  height:420px;
+  background:#fff;
+  border-radius:12px;
+  display:flex;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+}
+
+/* LEFT SIDE */
+.left{
+  flex:1;
+  padding:40px;
+}
+
+h2{
+  margin-top:20px;
+  font-weight:600;
+}
+
+label{
+  font-size:13px;
+  margin-top:18px;
+  display:block;
+  color:#666;
+}
+
+input{
+  width:100%;
+  padding:10px;
+  margin-top:6px;
+  border:1px solid #ccc;
+  border-radius:6px;
+}
+
+.forgot{
+  text-align:right;
+  font-size:12px;
+  margin-top:6px;
+  color:#888;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:20px;
+  border:none;
+  background:#1f6b38;
+  color:#fff;
+  border-radius:6px;
+  font-weight:600;
+  cursor:pointer;
+}
+
+button:hover{
+  background:#18582e;
+}
+
+.signup{
+  text-align:center;
+  margin-top:15px;
+  font-size:13px;
+}
+
+.signup a{
+  color:#1f6b38;
+  text-decoration:none;
+  font-weight:600;
+}
+
+#errorMsg{
+  color:red;
+  margin-top:10px;
+  font-size:13px;
+}
+
+/* RIGHT SIDE */
+.right{
+  flex:1;
+  background:#1f6b38;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  padding:30px;
+  text-align:center;
+}
+
+.brand{
+  position:absolute;
+  top:20px;
+  right:30px;
+  font-size:14px;
+  opacity:0.9;
+}
+</style>
 </head>
+
 <body>
 
-<h2>Farmer Login</h2>
+<div class="container">
+  
+  <div class="left"> 
 
-<input type="email" id="email" placeholder="Email"><br><br>
-<input type="password" id="password" placeholder="Password"><br><br>
+    <p style="margin-top:20px;color:#666;">Welcome</p>
+    <h2>Log In</h2>
 
-<button onclick="login()">Login</button>
+    <!-- LOGIN FORM -->
+    <form id="loginForm">
+      <label>Your Email</label>
+      <input type="email" id="email" placeholder="Your email" required>
+
+      <label>Password</label>
+      <input type="password" id="password" placeholder="Your password" required>
+
+      <div class="forgot">Login lost password?</div>
+
+      <button type="submit">Log In</button>
+
+      <p id="errorMsg"></p>
+    </form>
+
+    <div class="signup">
+      Don’t have an account? <a href="register.html">Sign up</a>
+    </div>
+  </div>
+
+  <div class="right">
+
+    <img src="images/mm3x.jpeg" width="250" alt="Agri Image">
+
+    <h1>Agri-AI</h1>
+    <p>Feel the premium of Agriculture!</p>
+  </div>
+
+</div>
 
 <script>
-async function login() {
-    const email = document.getElementById("email").value;
-    const password = document.getElementById("password").value;
+document.getElementById("loginForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
 
-    const response = await fetch("http://localhost:5000/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password })
+  const email = document.getElementById("email").value;
+  const password = document.getElementById("password").value;
+
+  try {
+    const response = await fetch("/api/login", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email, password })
     });
 
     const data = await response.json();
 
-    if (data.token) {
-        localStorage.setItem("token", data.token);
-        localStorage.setItem("name", data.name);
-        window.location.href = "index.html";
+    if (response.ok) {
+      alert("Login Successful!");
+      window.location.href = "index.html";
     } else {
-        alert(data.message);
+      document.getElementById("errorMsg").innerText = data.message;
     }
-}
+
+  } catch (error) {
+    document.getElementById("errorMsg").innerText = "Server error. Please try again.";
+  }
+});
 </script>
 
 </body>

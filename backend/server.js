@@ -9,7 +9,9 @@ const OpenAI = require("openai").default;
 const app = express();
 app.use(cors());
 app.use(express.json());
-app.use("/api/auth", authRoutes);
+const path = require("path");
+app.use(express.static(path.join(__dirname, "../frontend")));
+app.use("/api", authRoutes);
 
 
 const openai = new OpenAI({
